@@ -10,7 +10,7 @@
 
 [Watch it in full quality](https://igorriti.github.io/technicolor/media/before-after.mp4)
 
-Drop a picture or a clip, compare it with the original, choose 1935, 1950 or 1955, and save it. Nothing is installed and nothing is uploaded. The whole program is one file, [`index.html`](index.html), and it also works offline.
+Drop a picture or a clip and watch it being made: three black-and-white negatives, then dye on dye. Tap any step to see it large, compare the result with the original, choose 1935, 1950 or 1955, and save it. Nothing is installed and nothing is uploaded. The whole program is one file, [`index.html`](index.html), and it also works offline.
 
 ## What Technicolor was
 
@@ -32,26 +32,51 @@ It repeats the process, step by step, for every pixel:
 
 Technicolor also depended on people, so two of their jobs are here too:
 
-- **The timer.** The lab chose the printing light shot by shot. A small neural network finds the faces, and the light is chosen so that skin looks right.
+- **The timer.** The lab chose the printing light shot by shot. A small neural network finds the faces, and the light is chosen so that skin looks right. If the light of the picture is tinted (a yellow bulb, a faded slide), most of the tint is taken out before printing and part of it is given back.
 - **The make-up.** Actors wore make-up that [kept colours from going to extremes](https://www.eastman.org/sites/default/files/technicolor/pdfs/CameraDept_TechnicolorCinematography.pdf) (Winton Hoch of Technicolor, 1942). People in your photos do not, so the excess of red in skin is taken out.
 
 ## How close it is
 
 It is near, and you can still tell it from the real thing.
 
+### The benchmark
+
+50 ordinary photos went through five methods. The results were compared with photographs of real Technicolor prints from 8 films that had not been used to build this. Less is closer.
+
+| | Colour distance | Distance in 25 measures | A program picks the real one | Nearly black |
+|---|---:|---:|---:|---:|
+| **This film lab** | **0.32** | **2.20** | **86%** | 2.0% |
+| [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0.37 | 2.77 | 87% | 0.0% |
+| The untouched photo | 0.38 | 2.27 | 91% | 0.0% |
+| [Channel mix](https://github.com/mitkunz/resolve_DCTLs) | 0.38 | 2.37 | 92% | 0.1% |
+| [SweetFX Technicolor](https://github.com/CeeJayDK/SweetFX) | 0.45 | 2.57 | 96% | 0.0% |
+
+On the 21 examples that the paid product Nx 3-Strip publishes, the colour distance is 0.26 here and 0.32 there; their pictures may include other grading.
+
+**It came first in the three measures, and that does not prove it is the best:**
+
+- 8 films are few. The margin of error of every difference still includes zero.
+- "25 measures" is what the lab was tuned on. The other two are independent.
+- The 50 photos were looked at again while the correction for tinted light was made. Before it, the lab was second in "25 measures" and first in the other two.
+- Its weak spot is the last column: it closes the shadows more than the others.
+- The scenes are not the same, and the prints are old and were photographed by archives.
+
+### Other measurements
+
 - **Against real prints.** On 27 measures of tone and colour, the distance to photographs of prints from 25 films is 2.2. For untouched pictures it is 2.8. One real film is typically 2.1 from the others.
 - **Grain and sharpness** were measured on scans of original film. The amount of grain misses by about 22% on average; real prints differ among themselves by much more.
+- **Tinted light.** On 14 photos given a yellow light, the print used to show 1.2 times the tint of the source; now it shows 0.4. Old film that turned pink is corrected less: from 1.1 to 0.8. Blue light is not corrected, because it cannot be told from a blue sky.
 - **No people have judged it yet.** The blind comparisons so far were voted by two AI models.
 
 **Known faults**
 
-- Pale dusk skies lean towards violet. Lowering *Warmth* helps.
-- A picture that already leans to yellow or violet gets more of it.
+- Sky blues lean towards violet. Real prints do too, and more: the typical blue has a hue of 257° in ordinary photos, 277° here and 301° in real prints.
+- A picture taken under blue light gets bluer.
 - Blacks next to a backlit face can look slightly gray.
 - Colours that no real object has, such as neon and LED light, are a guess.
 - Some choices, such as contrast and warmth, were tuned until pictures came near to the prints. They are not documented lab practice.
 - For colour alone, a good LUT could do nearly the same. The grain, the softness of each layer and the light chosen for each picture are what a LUT cannot do.
-- Tried in Chrome on a Mac. Not yet in Safari, Firefox, Windows or a phone. If it fails for you, [open an issue](https://github.com/igorriti/technicolor/issues).
+- Tested on a Mac in Chrome, Firefox and Safari's engine, also at phone size. Not yet on a real phone, Windows or Edge. If it fails for you, [open an issue](https://github.com/igorriti/technicolor/issues).
 
 ## Sources
 
@@ -65,14 +90,17 @@ Others have been here before: T. Edwards' *A Spectrally Based Method for the Emu
 
 ## Films in the video
 
-| Film | Licence |
+| Film | Rights |
 |---|---|
+| [*Royal Wedding*](https://archive.org/details/royal-wedding-1951-by-stanley-donen) (1951), Stanley Donen | Public domain in the United States: the copyright was not renewed ([Wikipedia](https://en.wikipedia.org/wiki/Royal_Wedding)) |
+| [*Charade*](https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup) (1963), Stanley Donen | Public domain in the United States: released without a valid copyright notice ([Wikipedia](https://en.wikipedia.org/wiki/Charade_(1963_film))) |
+| [*The Little Princess*](https://archive.org/details/the-little-princess-1939-by-walter-lang) (1939), Walter Lang | Public domain in the United States: the copyright was not renewed ([Wikipedia](https://en.wikipedia.org/wiki/The_Little_Princess_(1939_film))) |
+| [*McLintock!*](https://archive.org/details/mclintock-1963-by-andrew-v.-mclaglen) (1963), Andrew V. McLaglen | Public domain in the United States: the copyright was not renewed ([US government brief, 1999](https://www.justice.gov/sites/default/files/osg/briefs/1998/01/01/98-1426.resp.pdf)) |
 | [*Tears of Steel*](https://mango.blender.org/) (2012), Ian Hubert | (CC) Blender Foundation, mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); colours changed |
-| [*The Terror*](https://commons.wikimedia.org/wiki/File:The_Terror_%281963%29.webm) (1963), Roger Corman | public domain in the United States, according to Wikimedia Commons |
-| [*Charade*](https://commons.wikimedia.org/wiki/File:Charade_%28Stanley_Donen,_1963%29.webm) (1963), Stanley Donen | public domain in the United States, according to Wikimedia Commons |
-| [*Santa Claus Conquers the Martians*](https://commons.wikimedia.org/wiki/File:Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm) (1964), Nicholas Webster | public domain in the United States, according to Wikimedia Commons |
 
-The "before" is each film as it circulates today. None of them was shot with the three-strip camera; the "after" shows how they might have looked. The 1963 and 1964 films may still be protected in other countries.
+The first four may still be protected in other countries. The video has no sound, because the music of some of them is protected.
+
+The "before" is each film as it circulates today, not an original print, and the "after" is not an official restoration. *Royal Wedding* and *The Little Princess* come from the years of the three-strip camera; the copy of *The Little Princess* had turned pink. *Charade* and *McLintock!* are later, and *Tears of Steel* was shot on a digital camera: there the "after" shows how they might have looked.
 
 The sample picture on the page is from the Kodak Lossless True Color Image Suite.
 
