@@ -32,7 +32,7 @@ Repite el proceso, paso por paso, en cada píxel:
 
 Technicolor también dependía de personas, así que dos de sus trabajos están acá:
 
-- **El que elegía la luz.** El laboratorio decidía la luz de copiado toma por toma. Una red neuronal chica encuentra las caras y la luz se elige para que la piel se vea bien. Si la luz de la foto está teñida (una lámpara amarilla, una diapositiva desteñida), se saca casi todo el tinte antes de copiar y después se devuelve una parte.
+- **El que elegía la luz.** El laboratorio decidía la luz de copiado toma por toma. Una red neuronal chica encuentra las caras y la luz se elige para que la piel se vea bien. Si la luz de la foto está teñida (una lámpara amarilla, una diapositiva desteñida), se saca casi todo el tinte antes de copiar. Si hay una cara, la piel dice cuánto falta sacar.
 - **El maquillaje.** Los actores usaban un maquillaje que [evitaba los colores extremos](https://www.eastman.org/sites/default/files/technicolor/pdfs/CameraDept_TechnicolorCinematography.pdf) (Winton Hoch, de Technicolor, 1942). La gente de tus fotos no lo usa, así que se saca el exceso de rojo de la piel.
 
 ## Qué tan cerca está
@@ -45,7 +45,7 @@ Pasé 50 fotos comunes por cinco métodos y comparé los resultados con fotograf
 
 | | Distancia de color | Distancia en 25 medidas | Un programa acierta cuál es la real | Casi negro |
 |---|---:|---:|---:|---:|
-| **Este revelador** | **0,32** | **2,20** | **86 %** | 2,0 % |
+| **Este revelador** | **0,31** | **2,10** | **84 %** | 2,0 % |
 | [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0,37 | 2,77 | 87 % | 0,0 % |
 | La foto sin tocar | 0,38 | 2,27 | 91 % | 0,0 % |
 | [Mezcla de canales](https://github.com/mitkunz/resolve_DCTLs) | 0,38 | 2,37 | 92 % | 0,1 % |
@@ -55,17 +55,17 @@ En los 21 ejemplos que publica Nx 3-Strip, un producto pago, la distancia de col
 
 **Quedó primero en las tres medidas, y eso no prueba que sea el mejor:**
 
-- 8 películas son pocas. El margen de error de todas las diferencias todavía incluye el cero.
+- 8 películas son pocas. El margen de error incluye el cero en todas las diferencias menos una (distancia de color contra el primer SweetFX).
 - "25 medidas" es lo que se usó para ajustar el revelador. Las otras dos son independientes.
-- Las 50 fotos se volvieron a mirar al hacer la corrección de la luz teñida. Antes de eso quedaba segundo en "25 medidas" y primero en las otras dos.
+- Algunas de las 50 fotos se miraron al hacer la corrección de la luz teñida. Antes de eso quedaba segundo en "25 medidas" y primero en las otras dos.
 - Su punto flojo es la última columna: cierra las sombras más que los demás.
 - Las escenas no son las mismas, y las copias son viejas y las fotografiaron archivos.
 
 ### Otras mediciones
 
-- **Contra copias reales.** En 27 medidas de tono y color, la distancia a fotografías de copias de 25 películas es 2,2. La de las fotos sin tocar es 2,8. Una película real suele estar a 2,1 de las demás.
+- **Contra copias reales.** En 27 medidas de tono y color, la distancia a fotografías de copias de 25 películas es 2,1. La de las fotos sin tocar es 2,8. Una película real suele estar a 2,1 de las demás.
 - **El grano y la nitidez** se midieron en escaneos de película original. La cantidad de grano erra un 22 % en promedio; las copias reales difieren entre sí mucho más.
-- **Luz teñida.** En 14 fotos a las que les puse luz amarilla, la copia mostraba 1,2 veces el tinte del original; ahora muestra 0,4. La película vieja que se puso rosa se corrige menos: de 1,1 a 0,8. La luz azul no se corrige, porque no se puede distinguir de un cielo azul.
+- **Luz teñida.** En 14 fotos a las que les puse luz amarilla, la copia mostraba 1,2 veces el tinte del original; ahora muestra 0,5. La película vieja que se puso rosa se corrige menos: de 1,1 a 0,9. La luz azul no se corrige, porque no se puede distinguir de un cielo azul.
 - **Todavía no lo juzgó ninguna persona.** Las comparaciones a ciegas hasta ahora las votaron dos modelos de IA.
 
 **Fallas conocidas**
@@ -76,6 +76,7 @@ En los 21 ejemplos que publica Nx 3-Strip, un producto pago, la distancia de col
 - Los colores que ningún objeto real tiene, como el neón y las luces LED, son una estimación.
 - Algunas decisiones, como el contraste y la calidez, se ajustaron hasta acercarse a las copias. No son una práctica documentada del laboratorio.
 - Solo en color, un buen LUT podría hacer casi lo mismo. El grano, la suavidad de cada capa y la luz elegida para cada imagen son lo que un LUT no puede hacer.
+- Las fotos HEIC del iPhone no abren en Firefox. La página lo avisa.
 - Se probó en una Mac con Chrome, Firefox y el motor de Safari, también en tamaño de celular. Falta probarlo en un teléfono real, en Windows y en Edge. Si te falla, [avisá acá](https://github.com/igorriti/technicolor/issues).
 
 ## Fuentes

@@ -32,7 +32,7 @@ It repeats the process, step by step, for every pixel:
 
 Technicolor also depended on people, so two of their jobs are here too:
 
-- **The timer.** The lab chose the printing light shot by shot. A small neural network finds the faces, and the light is chosen so that skin looks right. If the light of the picture is tinted (a yellow bulb, a faded slide), most of the tint is taken out before printing and part of it is given back.
+- **The timer.** The lab chose the printing light shot by shot. A small neural network finds the faces, and the light is chosen so that skin looks right. If the light of the picture is tinted (a yellow bulb, a faded slide), most of the tint is taken out before printing. If there is a face, its skin says how much is left to take out.
 - **The make-up.** Actors wore make-up that [kept colours from going to extremes](https://www.eastman.org/sites/default/files/technicolor/pdfs/CameraDept_TechnicolorCinematography.pdf) (Winton Hoch of Technicolor, 1942). People in your photos do not, so the excess of red in skin is taken out.
 
 ## How close it is
@@ -45,7 +45,7 @@ It is near, and you can still tell it from the real thing.
 
 | | Colour distance | Distance in 25 measures | A program picks the real one | Nearly black |
 |---|---:|---:|---:|---:|
-| **This film lab** | **0.32** | **2.20** | **86%** | 2.0% |
+| **This film lab** | **0.31** | **2.10** | **84%** | 2.0% |
 | [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0.37 | 2.77 | 87% | 0.0% |
 | The untouched photo | 0.38 | 2.27 | 91% | 0.0% |
 | [Channel mix](https://github.com/mitkunz/resolve_DCTLs) | 0.38 | 2.37 | 92% | 0.1% |
@@ -55,17 +55,17 @@ On the 21 examples that the paid product Nx 3-Strip publishes, the colour distan
 
 **It came first in the three measures, and that does not prove it is the best:**
 
-- 8 films are few. The margin of error of every difference still includes zero.
+- 8 films are few. The margin of error includes zero in all the differences but one (colour distance against the first SweetFX).
 - "25 measures" is what the lab was tuned on. The other two are independent.
-- The 50 photos were looked at again while the correction for tinted light was made. Before it, the lab was second in "25 measures" and first in the other two.
+- Some of the 50 photos were looked at while the correction for tinted light was made. Before it, the lab was second in "25 measures" and first in the other two.
 - Its weak spot is the last column: it closes the shadows more than the others.
 - The scenes are not the same, and the prints are old and were photographed by archives.
 
 ### Other measurements
 
-- **Against real prints.** On 27 measures of tone and colour, the distance to photographs of prints from 25 films is 2.2. For untouched pictures it is 2.8. One real film is typically 2.1 from the others.
+- **Against real prints.** On 27 measures of tone and colour, the distance to photographs of prints from 25 films is 2.1. For untouched pictures it is 2.8. One real film is typically 2.1 from the others.
 - **Grain and sharpness** were measured on scans of original film. The amount of grain misses by about 22% on average; real prints differ among themselves by much more.
-- **Tinted light.** On 14 photos given a yellow light, the print used to show 1.2 times the tint of the source; now it shows 0.4. Old film that turned pink is corrected less: from 1.1 to 0.8. Blue light is not corrected, because it cannot be told from a blue sky.
+- **Tinted light.** On 14 photos given a yellow light, the print used to show 1.2 times the tint of the source; now it shows 0.5. Old film that turned pink is corrected less: from 1.1 to 0.9. Blue light is not corrected, because it cannot be told from a blue sky.
 - **No people have judged it yet.** The blind comparisons so far were voted by two AI models.
 
 **Known faults**
@@ -76,6 +76,7 @@ On the 21 examples that the paid product Nx 3-Strip publishes, the colour distan
 - Colours that no real object has, such as neon and LED light, are a guess.
 - Some choices, such as contrast and warmth, were tuned until pictures came near to the prints. They are not documented lab practice.
 - For colour alone, a good LUT could do nearly the same. The grain, the softness of each layer and the light chosen for each picture are what a LUT cannot do.
+- HEIC photos from an iPhone do not open in Firefox. The page says so.
 - Tested on a Mac in Chrome, Firefox and Safari's engine, also at phone size. Not yet on a real phone, Windows or Edge. If it fails for you, [open an issue](https://github.com/igorriti/technicolor/issues).
 
 ## Sources
