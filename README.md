@@ -10,7 +10,7 @@
 
 [Watch it in full quality](https://igorriti.github.io/technicolor/media/before-after.mp4)
 
-Drop a picture or a clip and watch it being made: three black-and-white negatives, then dye on dye. Tap any step to see it large, compare the result with the original, choose 1935, 1950 or 1955, and save it. Nothing is installed and nothing is uploaded. The whole program is one file, [`index.html`](index.html), and it also works offline.
+Drop a picture or a clip and watch it being made: three black-and-white negatives, then dye on dye. Tap any step to see it large, compare the result with the original, choose 1935, 1950 or 1955, turn the grain off if you prefer it clean, and save it. Nothing is installed and nothing is uploaded. The whole program is one file, [`index.html`](index.html), and it also works offline.
 
 ## What Technicolor was
 
@@ -21,6 +21,8 @@ That is why it looks the way it does. The dyes were chosen by the lab instead of
 *Foxfire* (1954) was the last American film shot with those cameras. The dye printing went on for some twenty years more, with films shot on ordinary colour negative; the Hollywood lab closed that line in 1975 and the Italian one, the last, in 1980 ([George Eastman Museum](https://eastman.org/technicolor/technology/dye-transfer-printing)).
 
 ## What this does
+
+[See it drawn, with the curves and the measurements](https://igorriti.github.io/technicolor/#made): the camera, the three negatives, the dyes, the misplaced layers and what had to be searched for.
 
 It repeats the process, step by step, for every pixel:
 
@@ -116,7 +118,7 @@ The first four may still be protected in other countries. The video has no sound
 
 The "before" is each film as it circulates today, not an original print, and the "after" is not an official restoration. *Royal Wedding* and *The Little Princess* come from the years of the three-strip camera; the copy of *The Little Princess* had turned pink. *Charade* and *McLintock!* are later, and *Tears of Steel* was shot on a digital camera: there the "after" shows how they might have looked.
 
-The sample picture on the page is from the Kodak Lossless True Color Image Suite.
+The sample picture and the portrait on the page are from the Kodak Lossless True Color Image Suite.
 
 ---
 

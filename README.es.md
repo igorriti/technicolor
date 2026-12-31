@@ -10,7 +10,7 @@
 
 [Verlo en calidad completa](https://igorriti.github.io/technicolor/media/before-after.mp4)
 
-Arrastrá una foto o un video y mirá cómo se arma: tres negativos en blanco y negro y después una tinta sobre otra. Tocá cualquier paso para verlo en grande, compará el resultado con el original, elegí 1935, 1950 o 1955 y guardalo. No se instala nada y no se sube nada. Todo el programa es un solo archivo, [`index.html`](index.html), y también anda sin internet.
+Arrastrá una foto o un video y mirá cómo se arma: tres negativos en blanco y negro y después una tinta sobre otra. Tocá cualquier paso para verlo en grande, compará el resultado con el original, elegí 1935, 1950 o 1955, sacale el grano si la preferís limpia, y guardalo. No se instala nada y no se sube nada. Todo el programa es un solo archivo, [`index.html`](index.html), y también anda sin internet.
 
 ## Qué era Technicolor
 
@@ -21,6 +21,8 @@ Por eso se ve así. Las tintas las elegía el laboratorio, no se formaban dentro
 *Foxfire* (1954) fue la última película estadounidense filmada con esas cámaras. La copia con tintas siguió unos veinte años más, con películas filmadas en negativo color común; el laboratorio de Hollywood la cerró en 1975 y el italiano, el último, en 1980 ([George Eastman Museum](https://eastman.org/technicolor/technology/dye-transfer-printing)).
 
 ## Qué hace esto
+
+[Mirarlo dibujado, con las curvas y las medidas](https://igorriti.github.io/technicolor/#made): la cámara, los tres negativos, las tintas, las capas corridas y lo que hubo que buscar.
 
 Repite el proceso, paso por paso, en cada píxel:
 
@@ -116,7 +118,7 @@ Las cuatro primeras pueden seguir protegidas en otros países. El video no tiene
 
 El "antes" es cada película como circula hoy, no una copia original, y el "después" no es una restauración oficial. *Royal Wedding* y *The Little Princess* son de los años de la cámara de tres tiras; la copia de *The Little Princess* se había puesto rosa. *Charade* y *McLintock!* son posteriores, y *Tears of Steel* se filmó con una cámara digital: ahí el "después" muestra cómo se podrían haber visto.
 
-La foto de ejemplo de la página es de la Kodak Lossless True Color Image Suite.
+La foto de ejemplo y el retrato de la página son de la Kodak Lossless True Color Image Suite.
 
 ---
 
