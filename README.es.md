@@ -41,36 +41,49 @@ Está cerca, y todavía se distingue de lo real.
 
 ### El benchmark
 
-Pasé 50 fotos comunes por cinco métodos y comparé los resultados con fotografías de copias Technicolor reales de 8 películas que no se usaron para construir esto. Menos es más parecido.
+Pasé 150 fotos comunes por cada método y comparé los resultados con fotografías de copias Technicolor reales de **14 películas que nunca se habían usado en este proyecto** (80 fotogramas). Las reglas se escribieron antes de abrir esas páginas, nadie miró los fotogramas y después no se ajustó nada. Menos es más parecido.
 
-| | Distancia de color | Distancia en 25 medidas | Un programa acierta cuál es la real | Casi negro |
-|---|---:|---:|---:|---:|
-| **Este revelador** | **0,31** | **2,10** | **84 %** | 2,0 % |
-| [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0,37 | 2,77 | 87 % | 0,0 % |
-| La foto sin tocar | 0,38 | 2,27 | 91 % | 0,0 % |
-| [Mezcla de canales](https://github.com/mitkunz/resolve_DCTLs) | 0,38 | 2,37 | 92 % | 0,1 % |
-| [SweetFX Technicolor](https://github.com/CeeJayDK/SweetFX) | 0,45 | 2,57 | 96 % | 0,0 % |
+| | Distancia de color | Margen (90 %) | Casi negro |
+|---|---:|---:|---:|
+| *Copias reales de otras 13 películas, como referencia* | *0,09* | | |
+| **Este revelador** | **0,12** | 0,12–0,20 | 1,7 % |
+| La foto sin tocar | 0,24 | 0,21–0,35 | 0,1 % |
+| [Mezcla de canales](https://github.com/mitkunz/resolve_DCTLs) | 0,24 | 0,22–0,35 | 0,1 % |
+| [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0,29 | 0,26–0,40 | 0,0 % |
+| [SweetFX Technicolor](https://github.com/CeeJayDK/SweetFX) | 0,29 | 0,25–0,41 | 0,0 % |
 
-En los 21 ejemplos que publica Nx 3-Strip, un producto pago, la distancia de color es 0,26 acá y 0,32 allá; sus imágenes pueden tener otros retoques.
-
-**Quedó primero en las tres medidas, y eso no prueba que sea el mejor:**
-
-- 8 películas son pocas. El margen de error incluye el cero en todas las diferencias menos una (distancia de color contra el primer SweetFX).
-- "25 medidas" es lo que se usó para ajustar el revelador. Las otras dos son independientes.
-- Algunas de las 50 fotos se miraron al hacer la corrección de la luz teñida. Antes de eso quedaba segundo en "25 medidas" y primero en las otras dos.
+- Es el más cercano de los métodos que probé, y los márgenes no se tocan. Puede haber mejores que no probé.
+- Las muestras chicas agregan un error propio. Sin ese error, las copias reales quedan a 0,05 y este revelador a 0,09: todavía falta.
+- El plan tenía 16 películas. Saqué *Gone with the Wind* y *The Great Mr. Handel* porque ya se había usado acá otro material de ellas. Con las 16 da 0,11, y las copias reales, 0,08.
+- Esas dos eran las únicas filmadas con la cámara de tres tiras. Las otras 14 se imprimieron con las tintas de Technicolor a partir de negativo color común.
+- Una de las películas previstas, *Rogues of Sherwood Forest*, quedó afuera: su página tiene solo dos fotogramas de muestra.
 - Su punto flojo es la última columna: cierra las sombras más que los demás.
 - Las escenas no son las mismas, y las copias son viejas y las fotografiaron archivos.
 
+**La prueba anterior, más chica**, con 50 de esas fotos y un fotograma de cada una de otras 8 películas:
+
+| | Distancia de color | Distancia en 25 medidas | Un programa acierta cuál es la real |
+|---|---:|---:|---:|
+| **Este revelador** | **0,30** | **2,05** | **82 %** |
+| SweetFX Technicolor 2 | 0,37 | 2,77 | 87 % |
+| La foto sin tocar | 0,38 | 2,27 | 91 % |
+| Mezcla de canales | 0,38 | 2,37 | 92 % |
+| SweetFX Technicolor | 0,45 | 2,57 | 96 % |
+
+Los números son más grandes porque 8 fotogramas son muy pocos: ahí las copias reales de otras películas dan 0,26. "25 medidas" es lo que se usó para ajustar el revelador, y algunas de estas fotos se miraron al hacer la corrección de la luz teñida.
+
+En los 21 ejemplos que publica Nx 3-Strip, un producto pago, la distancia de color es 0,25 acá y 0,32 allá; sus imágenes pueden tener otros retoques.
+
 ### Otras mediciones
 
-- **Contra copias reales.** En 27 medidas de tono y color, la distancia a fotografías de copias de 25 películas es 2,1. La de las fotos sin tocar es 2,8. Una película real suele estar a 2,1 de las demás.
+- **Contra copias reales.** En 27 medidas de tono y color, la distancia a fotografías de copias de 25 películas es 1,9. La de las fotos sin tocar es 2,8. Una película real suele estar a 2,1 de las demás. Estas películas se usaron para ajustar.
 - **El grano y la nitidez** se midieron en escaneos de película original. La cantidad de grano erra un 22 % en promedio; las copias reales difieren entre sí mucho más.
 - **Luz teñida.** En 14 fotos a las que les puse luz amarilla, la copia mostraba 1,2 veces el tinte del original; ahora muestra 0,5. La película vieja que se puso rosa se corrige menos: de 1,1 a 0,9. La luz azul no se corrige, porque no se puede distinguir de un cielo azul.
 - **Todavía no lo juzgó ninguna persona.** Las comparaciones a ciegas hasta ahora las votaron dos modelos de IA.
 
 **Fallas conocidas**
 
-- Los azules del cielo tiran al violeta. En las copias reales también, y más: el azul típico tiene un tono de 257° en las fotos comunes, 277° acá y 301° en las copias reales.
+- Los azules del cielo tiran al violeta. En las copias reales también, y más: el azul típico tiene un tono de 257° en las fotos comunes, 280° acá y 301° en las copias reales.
 - Una foto tomada con luz azul queda más azul.
 - Los negros al lado de una cara a contraluz pueden quedar algo grises.
 - Los colores que ningún objeto real tiene, como el neón y las luces LED, son una estimación.

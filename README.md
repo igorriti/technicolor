@@ -41,36 +41,49 @@ It is near, and you can still tell it from the real thing.
 
 ### The benchmark
 
-50 ordinary photos went through five methods. The results were compared with photographs of real Technicolor prints from 8 films that had not been used to build this. Less is closer.
+150 ordinary photos went through each method. The results were compared with photographs of real Technicolor prints from **14 films that had never been used in this project** (80 frames). The rules were written before opening those pages, nobody looked at the frames, and nothing was adjusted afterwards. Less is closer.
 
-| | Colour distance | Distance in 25 measures | A program picks the real one | Nearly black |
-|---|---:|---:|---:|---:|
-| **This film lab** | **0.31** | **2.10** | **84%** | 2.0% |
-| [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0.37 | 2.77 | 87% | 0.0% |
-| The untouched photo | 0.38 | 2.27 | 91% | 0.0% |
-| [Channel mix](https://github.com/mitkunz/resolve_DCTLs) | 0.38 | 2.37 | 92% | 0.1% |
-| [SweetFX Technicolor](https://github.com/CeeJayDK/SweetFX) | 0.45 | 2.57 | 96% | 0.0% |
+| | Colour distance | Margin (90%) | Nearly black |
+|---|---:|---:|---:|
+| *Real prints of 13 other films, for scale* | *0.09* | | |
+| **This film lab** | **0.12** | 0.12–0.20 | 1.7% |
+| The untouched photo | 0.24 | 0.21–0.35 | 0.1% |
+| [Channel mix](https://github.com/mitkunz/resolve_DCTLs) | 0.24 | 0.22–0.35 | 0.1% |
+| [SweetFX Technicolor 2](https://github.com/CeeJayDK/SweetFX) | 0.29 | 0.26–0.40 | 0.0% |
+| [SweetFX Technicolor](https://github.com/CeeJayDK/SweetFX) | 0.29 | 0.25–0.41 | 0.0% |
 
-On the 21 examples that the paid product Nx 3-Strip publishes, the colour distance is 0.26 here and 0.32 there; their pictures may include other grading.
-
-**It came first in the three measures, and that does not prove it is the best:**
-
-- 8 films are few. The margin of error includes zero in all the differences but one (colour distance against the first SweetFX).
-- "25 measures" is what the lab was tuned on. The other two are independent.
-- Some of the 50 photos were looked at while the correction for tinted light was made. Before it, the lab was second in "25 measures" and first in the other two.
+- It is the closest of the methods tried, and the margins do not touch. There may be better ones that I did not try.
+- Small samples add an error of their own. Without it, real prints are at 0.05 and this film lab at 0.09: there is still a way to go.
+- The plan had 16 films. *Gone with the Wind* and *The Great Mr. Handel* were taken out because other material of theirs had been used here before. With all 16 it is 0.11, and real prints are at 0.08.
+- Those two were the only ones shot with the three-strip camera. The other 14 were printed with Technicolor's dyes from ordinary colour negative.
+- One of the films planned for the test, *Rogues of Sherwood Forest*, was left out: its page has only two sample frames.
 - Its weak spot is the last column: it closes the shadows more than the others.
 - The scenes are not the same, and the prints are old and were photographed by archives.
 
+**The earlier, smaller test**, with 50 of those photos and one frame from each of 8 other films:
+
+| | Colour distance | Distance in 25 measures | A program picks the real one |
+|---|---:|---:|---:|
+| **This film lab** | **0.30** | **2.05** | **82%** |
+| SweetFX Technicolor 2 | 0.37 | 2.77 | 87% |
+| The untouched photo | 0.38 | 2.27 | 91% |
+| Channel mix | 0.38 | 2.37 | 92% |
+| SweetFX Technicolor | 0.45 | 2.57 | 96% |
+
+These numbers are larger because 8 frames are very few: real prints of other films get 0.26 there. "25 measures" is what the lab was tuned on, and some of these photos were looked at while the correction for tinted light was made.
+
+On the 21 examples that the paid product Nx 3-Strip publishes, the colour distance is 0.25 here and 0.32 there; their pictures may include other grading.
+
 ### Other measurements
 
-- **Against real prints.** On 27 measures of tone and colour, the distance to photographs of prints from 25 films is 2.1. For untouched pictures it is 2.8. One real film is typically 2.1 from the others.
+- **Against real prints.** On 27 measures of tone and colour, the distance to photographs of prints from 25 films is 1.9. For untouched pictures it is 2.8. One real film is typically 2.1 from the others. These films were used for tuning.
 - **Grain and sharpness** were measured on scans of original film. The amount of grain misses by about 22% on average; real prints differ among themselves by much more.
 - **Tinted light.** On 14 photos given a yellow light, the print used to show 1.2 times the tint of the source; now it shows 0.5. Old film that turned pink is corrected less: from 1.1 to 0.9. Blue light is not corrected, because it cannot be told from a blue sky.
 - **No people have judged it yet.** The blind comparisons so far were voted by two AI models.
 
 **Known faults**
 
-- Sky blues lean towards violet. Real prints do too, and more: the typical blue has a hue of 257° in ordinary photos, 277° here and 301° in real prints.
+- Sky blues lean towards violet. Real prints do too, and more: the typical blue has a hue of 257° in ordinary photos, 280° here and 301° in real prints.
 - A picture taken under blue light gets bluer.
 - Blacks next to a backlit face can look slightly gray.
 - Colours that no real object has, such as neon and LED light, are a guess.
